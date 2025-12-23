@@ -1,0 +1,16 @@
+import { useState } from "react";
+import StartPage from "../pages/StartPage";
+import GamePage from "../pages/GamePage";
+import ResultPage from "../pages/ResultPage";
+
+export default function App() {
+  const [page, setPage] = useState("start");
+
+  return (
+    <>
+      {page === "start" && <StartPage onStart={() => setPage("game")} />}
+      {page === "game" && <GamePage onFinish={() => setPage("result")} />}
+      {page === "result" && <ResultPage onRestart={() => setPage("start")} />}
+    </>
+  );
+}
